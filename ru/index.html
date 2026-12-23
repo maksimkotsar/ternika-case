@@ -131,8 +131,8 @@ a.media.teaser{display:block}
 @media (max-width:860px){.decisions{grid-template-columns:1fr}.dec.wide{grid-template-columns:1fr}}
 
 /* design */
-.legend{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:8px}
-.legend div{display:flex;gap:10px;align-items:baseline;font-size:15.5px;max-width:360px}
+.legend{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:10px 16px;margin:0;font-size:15.5px}
+.legend dd{margin:0;line-height:1.45;text-wrap:balance}
 .tag{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 12px;white-space:nowrap;line-height:1}
 .t-trust{background:var(--forest);color:#F3EDE1}
 .t-want{background:var(--olive);color:#F3EDE1}
@@ -420,11 +420,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div>
         <p class="lead">Разбор ключевых экранов с точки зрения графики, интерфейсных решений и анимации. Метки показывают главный приём блока:</p>
-        <div class="legend">
-          <div><span class="tag t-trust">Композиция</span> сетка, фирменные формы и баланс</div>
-          <div><span class="tag t-want">Моушн</span> скролл-сцены и динамика экранов</div>
-          <div><span class="tag t-buy">Интерфейс</span> сложные модули, типографика и адаптив</div>
-        </div>
+        <dl class="legend">
+          <dt class="tag t-trust">Композиция</dt>
+          <dd>сетка, фирменные формы и баланс</dd>
+          <dt class="tag t-want">Моушн</dt>
+          <dd>скролл-сцены и динамика экранов</dd>
+          <dt class="tag t-buy">Интерфейс</dt>
+          <dd>модули, типографика и адаптив</dd>
+        </dl>
       </div>
     </div>
 
