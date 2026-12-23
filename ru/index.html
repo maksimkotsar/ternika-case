@@ -179,20 +179,6 @@ a.media.teaser{display:block}
 @media (max-width:560px){.stats{gap:10px}.stat{padding:20px 16px;border-radius:18px}.stat b{font-size:36px}.stat span{font-size:14px;line-height:1.35;margin-top:8px}}
 @media (max-width:360px){.stat{padding:18px 14px}.stat b{font-size:32px}.stat span{font-size:13.5px}}
 
-/* review */
-.review{margin:0;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:stretch;background:var(--paper);border-radius:var(--r);padding:clamp(20px,3vw,40px) clamp(24px,5vw,72px) clamp(20px,3vw,40px) clamp(20px,3vw,40px)}
-.review-photo{border-radius:calc(var(--r) - 6px);overflow:hidden;min-height:360px}
-.review>div:last-child{display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,2vw,28px) 0}
-.review-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.q-mark{font-size:88px;line-height:.6;height:40px;font-weight:700;color:var(--wine)}
-.review blockquote{margin:0;max-width:760px}
-.review blockquote p{font-size:17px;line-height:1.65;color:#4a4b3a;margin:0 0 14px}
-.review .q-lead{font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--ink);font-weight:700;margin-bottom:22px}
-.review .who{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
-.review .who b{display:block;font-size:17px;color:var(--ink)}
-.review .who .tr{display:block;margin-top:6px;font-size:13px;font-style:italic;opacity:.8}
-@media (max-width:760px){.review{grid-template-columns:minmax(0,1fr);padding:16px 16px 28px}.review-photo{aspect-ratio:1;min-height:0}.review>div:last-child{padding:0 8px}}
-
 /* contact */
 /* full-bleed photo; the text sits on the empty sky (left on desktop, top on mobile) */
 /* desktop: photo pinned right at full height, its left edge dissolves into a sky gradient matched to the photo */
@@ -269,8 +255,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .t-want{color:var(--olive) !important}
 .t-buy{color:var(--wine) !important}
 .cap h3 .tags{gap:14px !important}
-.review .who .tg{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:10px;font-size:15px;font-weight:700;color:var(--wine);text-decoration:none;border-bottom:1px solid currentColor}
-.review .who .tg:hover{color:var(--ink)}
 </style>
 <link rel="icon" href="../assets/img/favicon.svg?v=1" type="image/svg+xml">
 </head>
@@ -279,13 +263,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="bar">
   <div class="wrap">
     <span class="name-ph"><img src="assets/img/maksim-avatar.webp" alt="" width="30" height="30">Максим Коцарь<em> · дизайн сайтов для застройщиков</em></span>
-    <nav class="nav" aria-label="Разделы"><a href="#task">Задача</a><a href="#process">Процесс</a><a href="#decisions">Решения</a><a href="#design">Дизайн</a><a href="#result">Итог</a><a href="#review">Отзыв</a></nav>
+    <nav class="nav" aria-label="Разделы"><a href="#task">Задача</a><a href="#process">Процесс</a><a href="#decisions">Решения</a><a href="#design">Дизайн</a><a href="#result">Итог</a></nav>
     <div class="bar-r">
       <a class="btn" href="#contact">Написать мне</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню" data-open="Открыть меню" data-close="Закрыть меню"><i></i></button>
     </div>
   </div>
-  <nav class="menu" id="menu" aria-label="Разделы"><small>Разделы</small><a href="#task">Задача</a><a href="#process">Процесс</a><a href="#decisions">Решения</a><a href="#design">Дизайн</a><a href="#result">Итог</a><a href="#review">Отзыв</a><a class="btn" href="#contact">Написать мне</a></nav>
+  <nav class="menu" id="menu" aria-label="Разделы"><small>Разделы</small><a href="#task">Задача</a><a href="#process">Процесс</a><a href="#decisions">Решения</a><a href="#design">Дизайн</a><a href="#result">Итог</a><a class="btn" href="#contact">Написать мне</a></nav>
   <div class="progress" aria-hidden="true"></div>
 </header>
 
@@ -568,26 +552,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<!-- 7. Отзыв -->
-<section id="review">
-  <div class="wrap">
-    <div class="kicker">Отзыв о работе</div>
-    <figure class="review rv">
-      <div class="review-photo"><img src="assets/img/review-andrey.webp" alt="Андрей Дворянкин" width="800" height="960" loading="lazy"></div>
-      <div>
-        <div class="q-mark" aria-hidden="true">“</div>
-        <blockquote>
-          <p class="q-lead">Для квартала «Терника» нам был нужен выразительный и аккуратный дизайн, который раскроет характер бренда и сделает длинную страницу визуально лёгкой.</p>
-          <p>Максим перевёл готовую структуру и фирменный стиль в цельную дизайн-систему: органично встроил скролл-анимации, аккуратно оформил карту района и каталог квартир, уделил особое внимание мобильной версии.</p>
-          <p>Всегда был на связи, быстро вносил правки и предлагал сильные визуальные решения с учётом наших пожеланий. Результатом полностью довольны и смело рекомендуем к сотрудничеству.</p>
-        </blockquote>
-        <figcaption class="who"><b>Андрей Дворянкин</b><span>Маркетолог проекта «Терника»</span><a class="tg" href="https://t.me/AnDnA" target="_blank" rel="noopener">@AnDnA в Telegram ↗</a></figcaption>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- 8. Призыв -->
+<!-- 7. Призыв -->
 <section id="contact" class="contact">
   <picture class="contact-bg">
     <source media="(max-width:860px)" srcset="assets/img/contact-mobile.webp" width="751" height="2000">
