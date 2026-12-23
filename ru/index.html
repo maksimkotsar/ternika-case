@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Терника — кейс сайта для застройщика</title>
-<meta name="description" content="Как сайт жилого квартала «Терника» принёс 85 заявок за первый месяц продаж: структура, решения и дизайн.">
+<title>Терника — дизайн-кейс сайта жилого квартала</title>
+<meta name="description" content="Кейс UI/UX-дизайна сайта жилого квартала «Терника»: визуальная система на основе фирменного паттерна, скролл-анимации, дизайн карты, каталога квартир и адаптив.">
 <style>
 @font-face{font-family:Intro;src:url(assets/fonts/Intro-Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Intro;src:url(assets/fonts/Intro-Book.woff) format("woff");font-weight:300;font-display:swap}
@@ -172,18 +172,6 @@ a.media.teaser{display:block}
 .stat span{display:block;margin-top:10px;font-size:15.5px;opacity:.85}
 @media (max-width:860px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:380px){.stat{padding:22px 18px}.stat b{font-size:34px}}
-.chart{background:var(--paper);border-radius:var(--r);padding:clamp(24px,3vw,40px);margin-top:16px}
-.chart-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.chart-head strong{font-size:18px}
-.chart-head span{color:var(--wine);font-weight:700;font-size:15.5px}
-.bars{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px;align-items:end;height:240px;border-bottom:1.5px solid var(--line)}
-.bars div{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.bars i{display:block;width:100%;background:var(--wine);border-radius:6px 6px 0 0;min-height:3px;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.bars div.zero i{background:rgba(127,34,41,.2)}
-.bars b{font-size:13px;margin-bottom:5px}
-.days{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px;margin-top:8px;font-size:12px;color:var(--muted);text-align:center}
-@media (max-width:640px){.days span{visibility:hidden;white-space:nowrap}.days span:nth-child(5n+2){visibility:visible}.bars{gap:3px;height:200px}.days{gap:3px}.bars b{font-size:10px}}
-.src{font-size:14px;color:var(--muted);margin-top:16px}
 
 /* review */
 .review{margin:0;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:stretch;background:var(--paper);border-radius:var(--r);padding:clamp(20px,3vw,40px) clamp(24px,5vw,72px) clamp(20px,3vw,40px) clamp(20px,3vw,40px)}
@@ -232,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bars i{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* section menu */
 .nav{display:flex;gap:2px;margin-left:auto}
@@ -282,13 +270,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="bar">
   <div class="wrap">
     <span class="name-ph"><img src="assets/img/maksim-avatar.webp" alt="" width="30" height="30">Максим Коцарь<em> · дизайн сайтов для застройщиков</em></span>
-    <nav class="nav" aria-label="Разделы"><a href="#task">Задача</a><a href="#process">Процесс</a><a href="#decisions">Решения</a><a href="#design">Дизайн</a><a href="#result">Результат</a><a href="#review">Отзыв</a></nav>
+    <nav class="nav" aria-label="Разделы"><a href="#task">Задача</a><a href="#process">Процесс</a><a href="#decisions">Решения</a><a href="#design">Дизайн</a><a href="#result">Итог</a><a href="#review">Отзыв</a></nav>
     <div class="bar-r">
       <a class="btn" href="#contact">Написать мне</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню" data-open="Открыть меню" data-close="Закрыть меню"><i></i></button>
     </div>
   </div>
-  <nav class="menu" id="menu" aria-label="Разделы"><small>Разделы</small><a href="#task">Задача</a><a href="#process">Процесс</a><a href="#decisions">Решения</a><a href="#design">Дизайн</a><a href="#result">Результат</a><a href="#review">Отзыв</a><a class="btn" href="#contact">Написать мне</a></nav>
+  <nav class="menu" id="menu" aria-label="Разделы"><small>Разделы</small><a href="#task">Задача</a><a href="#process">Процесс</a><a href="#decisions">Решения</a><a href="#design">Дизайн</a><a href="#result">Итог</a><a href="#review">Отзыв</a><a class="btn" href="#contact">Написать мне</a></nav>
   <div class="progress" aria-hidden="true"></div>
 </header>
 
@@ -298,20 +286,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="hb-top">
       <div>
-        <div class="kicker">Кейс · Сайт жилого квартала</div>
-        <h1><span class="hb-name">Терника</span><span class="hb-sub">сайт природного квартала для застройщика</span></h1>
+        <div class="kicker">Кейс · UI/UX-дизайн · Сайт жилого квартала</div>
+        <h1><span class="hb-name">Терника</span><span class="hb-sub">дизайн сайта природного квартала для застройщика</span></h1>
       </div>
       <div class="hb-right">
-        <p class="lead">Новый квартал на 771 квартиру в Пензе: 5 строений на 2,99 га вокруг двора-парка без машин. Сайт стал главным инструментом отдела продаж на старте: сюда идёт реклама, здесь покупатель выбирает квартиру и оставляет заявку.</p>
+        <p class="lead">В этом проекте я отвечал за UI/UX-дизайн: перевёл фирменный стиль природного квартала и готовую структуру от команды в цельную визуальную систему — со скролл-анимациями, дизайном карты района, каталогом планировок и адаптивом.</p>
         <a class="site-link" href="https://avtor-ternika.ru/" target="_blank" rel="noopener">Смотреть сайт вживую <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <a class="media teaser" href="https://avtor-ternika.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт «Терника»"><img src="assets/img/mockup-hero.webp" alt="Сайт «Терника» на экране ноутбука" width="1672" height="941"></a>
     <div class="hb-meta">
-      <div><small>Клиент</small><strong>АВТОР новой жизни</strong><span>застройщик, Пенза</span></div>
-      <div><small>Моя роль</small><strong>UI/UX-дизайн</strong><span>структура, прототип, дизайн, адаптив, анимации</span></div>
-      <div><small>Функции</small><strong>Карта и каталог</strong><span>интерактивная карта района и каталог свободных квартир</span></div>
-      <div class="res"><small>Результат</small><strong>85 заявок</strong><span>за первый месяц, конверсия 3,29%</span></div>
+      <div><small>Проект</small><strong>Терника</strong><span>АВТОР новой жизни, Пенза</span></div>
+      <div><small>Моя роль</small><strong>UI/UX-дизайнер</strong><span>визуальная система, макеты, анимации, адаптив</span></div>
+      <div><small>Исходные данные</small><strong>Брендбук и структура</strong><span>готовые тексты, рендеры и айдентика от команды</span></div>
+      <div class="res"><small>Результат</small><strong>Дизайн-система</strong><span>17 блоков, 8 скролл-сцен и адаптив от 320 px</span></div>
     </div>
   </div>
 </div>
@@ -322,16 +310,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sec-head">
       <div>
         <div class="kicker">Задача</div>
-        <h2>Продать квартал, которого ещё нет</h2>
+        <h2>Собрать длинный сайт ЖК в живую визуальную историю</h2>
       </div>
-      <p class="lead">Спроектировать сайт, который продаёт квартал, а не просто показывает рендеры, и приводит в отдел продаж тёплые заявки с понятным запросом.</p>
+      <p class="lead">Упаковать большой объём разнородного контента — от рендеров архитектуры и дворов до карты района, планировок и каталога — в единый, узнаваемый и удобный интерфейс без визуального шума.</p>
     </div>
-    <p class="obj-intro">Аудитория — семьи 28–45 лет, которые выбирают первое или «большое» жильё и сравнивают несколько ЖК одновременно. В новостройке человек покупает то, чего ещё нет, поэтому главное, что должен дать сайт, — доверие. И закрыть четыре возражения до звонка менеджеру:</p>
+    <p class="obj-intro">Сайты жилых комплексов часто превращаются в однообразный набор рендеров и сухих таблиц. В дизайне «Терники» нужно было решить четыре задачи:</p>
     <div class="objections">
-      <div class="obj rv"><div class="q">«Далеко»</div><p>Квартал в Терновке, не в центре. Непонятно, что рядом с домом.</p></div>
-      <div class="obj rv"><div class="q">«Не то в продаже»</div><p>На сайтах ЖК планировки часто не совпадают с тем, что реально свободно.</p></div>
-      <div class="obj rv"><div class="q">«Не потяну»</div><p>Неясно, сколько стоит и какие есть способы оплаты.</p></div>
-      <div class="obj rv"><div class="q">«А вдруг не достроят»</div><p>Главный страх покупателя новостройки — доверие к застройщику.</p></div>
+      <div class="obj rv"><div class="q">Узнаваемый характер</div><p>Развить фирменный стиль природного квартала в вебе: связать тёплую палитру, типографику и мотив четырёхлучевой звезды в единую систему.</p></div>
+      <div class="obj rv"><div class="q">Порядок в сложных блоках</div><p>Спроектировать чистый интерфейс для карты с 331 объектом, карточек каталога, типов планировок и условий покупки без перегрузки экрана.</p></div>
+      <div class="obj rv"><div class="q">Динамика длинной страницы</div><p>Удержать интерес на протяжённой странице с помощью скролл-анимаций и смены композиционных ритмов вместо статичных экранов.</p></div>
+      <div class="obj rv"><div class="q">Удобство на смартфоне</div><p>Адаптировать многослойные рендеры, выноски на фасадах, карту с фильтрами и карточки планировок вплоть до узких экранов 320 px.</p></div>
     </div>
   </div>
 </section>
@@ -342,79 +330,79 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sec-head">
       <div>
         <div class="kicker">Процесс</div>
-        <h2>Сначала логика, потом визуал</h2>
+        <h2>От готовой структуры — к визуальной системе и моушну</h2>
       </div>
-      <p class="lead">Собрал страницу как путь покупателя. Каждый блок должен был отвечать на конкретный вопрос — только после этого он получал дизайн.</p>
+      <p class="lead">Я подключился к проекту как UI/UX-дизайнер: на основе готовой структуры и текстов от команды выстроил композиционную сетку, спроектировал сложные модули карты и каталога, продумал скролл-сценарии и адаптив.</p>
     </div>
     <div class="journey rv">
-      <span>Эмоция</span><em>→</em><span>Факты</span><em>→</em><span>Где это</span><em>→</em><span>Какая квартира</span><em>→</em><span>Как платить</span><em>→</em><span>Кто строит</span><em>→</em><span>Заявка</span>
+      <span>Входные материалы</span><em>→</em><span>Композиция и сетка</span><em>→</em><span>Визуальный язык</span><em>→</em><span>UI карты и каталога</span><em>→</em><span>Скролл-анимации</span><em>→</em><span>Адаптив</span>
     </div>
     <div class="wires">
       <figure class="wire tall rv">
-        <div class="media"><img src="assets/img/proto-1-structure.webp" alt="Грубый прототип структуры главной страницы" width="1600" height="4352" loading="lazy"></div>
-        <figcaption>Структура главной: от оффера до контактов</figcaption>
+        <div class="media"><img src="assets/img/proto-1-structure.webp" alt="Схема композиции и сетки главной страницы" width="1600" height="4352" loading="lazy"></div>
+        <figcaption>Композиционная сетка главной: ритм экранов и пропорции блоков</figcaption>
       </figure>
       <div class="wire-col">
         <figure class="wire rv">
-          <div class="media"><img src="assets/img/proto-2-map.webp" alt="Грубый прототип карты района с фильтром" width="1600" height="1000" loading="lazy"></div>
-          <figcaption>Карта района: фильтр по времени в пути и категориям</figcaption>
+          <div class="media"><img src="assets/img/proto-2-map.webp" alt="Схема интерфейса карты района с панелью фильтров" width="1600" height="1000" loading="lazy"></div>
+          <figcaption>Интерфейс карты: компоновка панели фильтров и расстановка пинов</figcaption>
         </figure>
         <figure class="wire rv">
-          <div class="media"><img src="assets/img/proto-3-catalog.webp" alt="Грубый прототип каталога квартир" width="1600" height="1000" loading="lazy"></div>
-          <figcaption>Каталог: фильтры и карточки с двумя путями — рассрочка или ипотека</figcaption>
+          <div class="media"><img src="assets/img/proto-3-catalog.webp" alt="Схема интерфейса каталога квартир с фильтрами и карточками" width="1600" height="1000" loading="lazy"></div>
+          <figcaption>Интерфейс каталога: панель фильтров и модульная сетка карточек</figcaption>
         </figure>
       </div>
     </div>
-    <p class="quote-note rv">Прототип без цвета и картинок показывает главное: в каком порядке человек получает ответы на свои вопросы. Карта и каталог получили больше всего места — именно они закрывают возражения «далеко» и «не то в продаже».</p>
+    <p class="quote-note rv">Черновая раскладка без цвета и рендеров помогает сразу проверить ритм длинной страницы и эргономику сложных модулей — карты с фильтрами и каталога квартир — ещё до проработки графики и анимаций.</p>
   </div>
 </section>
 
-<!-- 4. Промежуточный вывод -->
+<!-- 4. Дизайн-решения -->
 <section id="decisions">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="kicker">Решения</div>
-        <h2>К чему пришёл после анализа</h2>
+        <div class="kicker">Дизайн-решения</div>
+        <h2>Единый визуальный язык для всех сценариев сайта</h2>
       </div>
-      <p class="lead">Застройщики пишут на сайтах одно и то же. Здесь каждое обещание заменено тем, что покупатель может проверить сам.</p>
+      <p class="lead">Вместо набора разрозненных блоков собрал цельную дизайн-систему, где фирменная графика, типографика, интерфейсные модули и анимации работают как одно целое.</p>
     </div>
     <div class="decisions">
       <div class="dec rv">
         <div class="n">01</div>
-        <h3>Карта района вместо «развитой инфраструктуры»</h3>
-        <p>Фразе «рядом школы и магазины» никто не верит. На карте больше 300 реальных объектов: школы, сады, медицина, спорт, кафе, ТЦ. Фильтр «15 минут пешком / на машине» сам отвечает на возражение «далеко».</p>
+        <h3>Фирменная звезда как композиционный приём</h3>
+        <p>Четырёхлучевая звезда из айдентики тёрна стала главным формообразующим элементом сайта: она открывает рендер на первом экране, служит маской для фотографий проектов, формирует дуговые подложки под текст и связывает экраны при скролле.</p>
       </div>
       <div class="dec rv">
         <div class="n">02</div>
-        <h3>Каталог, связанный с базой застройщика</h3>
-        <p>Планировки подтягиваются из CRM отдела продаж и обновляются каждые 15 минут. Видны только свободные квартиры. Заявка с карточки приходит менеджеру с номером квартиры, площадью и этажом.</p>
+        <h3>Кастомная стилизация карты района</h3>
+        <p>Вместо стандартного пёстрого виджета карту перекрасил в тёплую песочно-оливковую палитру сайта. Для 15 категорий объектов отрисовал единые фирменные пины, а 331 точку и фильтры по времени в пути собрал в компактную плавающую панель.</p>
       </div>
       <div class="dec rv">
         <div class="n">03</div>
-        <h3>Разные заявки под разные намерения</h3>
-        <p>Вместо одной кнопки «Оставить заявку» — «Получить планировки», «Получить расчёт», «Получить буклет», «Узнать цену». Отдел продаж сразу понимает, на каком этапе человек.</p>
+        <h3>Чистый UI каталога и перекрашенные планировки</h3>
+        <p>Карточки квартир объединил в единую трёхколоночную сетку с воздухом и чёткой иерархией параметров. Сами чертежи планировок приведены к винно-оливковой палитре сайта, чтобы каталог выглядел частью бренда, а не сторонним виджетом.</p>
       </div>
       <div class="dec rv">
         <div class="n">04</div>
-        <h3>Деньги — понятным языком, до звонка</h3>
-        <p>100% оплата, рассрочка 0% до ввода, платёж от 50 000 ₽/мес, семейная ипотека от 6%, бронь цены на 2 месяца. Человек находит свой вариант и звонит с вопросом «как оформить».</p>
+        <h3>Выноски на архитектуре без визуального шума</h3>
+        <p>Особенности фасадов и благоустройства вынесены поверх рендера в аккуратные полупрозрачные плашки с тонкими линиями и акцентными точками — детали считываются мгновенно, а сама иллюстрация остаётся открытой.</p>
       </div>
       <div class="dec rv">
         <div class="n">05</div>
-        <h3>Мобильная версия как основная</h3>
-        <p>71% трафика — с телефона. Выноски на архитектуре не пересекаются даже на 320 px, карточки листаются по одной, в каталоге — облегчённые превью планировок.</p>
+        <h3>Ритм фонов и типографическая иерархия</h3>
+        <p>Тёплый молочный фон, глубокий хвойно-оливковый, винно-бордовые карточки и полноэкранные рендеры чередуются по контрасту. Крупные заголовки шрифтом Intro работают как визуальные якоря на протяжённой странице.</p>
       </div>
       <div class="dec rv">
         <div class="n">06</div>
-        <h3>Подача через доверие</h3>
-        <p>Сроки сдачи — на первом экране. Стандарт отделки — списком. Юрлицо, ИНН и проектная декларация — в открытом доступе. Всё, что покупатель захочет проверить, он находит сам.</p>
+        <h3>Адаптив сложных экранов до 320 px</h3>
+        <p>Мобильная версия пересобрана под узкий экран без потери выразительности: выноски на архитектуре не перекрываются даже на 320 px, фильтры карты сворачиваются в компактную верхнюю плашку, а карточки каталога перестраиваются в вертикальную ленту.</p>
       </div>
       <div class="dec wide rv">
         <div>
           <div class="n">07</div>
-          <h3 style="margin:14px 0">Вовлекающие анимации, которые удерживают внимание</h3>
-          <p>Сайт ЖК длинный, и главный риск — что человек бросит его на середине. Поэтому страница рассказывает историю квартала через скролл: звезда из фирменного паттерна (мотив тёрна, давшего название кварталу) раскрывается и открывает следующую сцену, цифры появляются по одной, карточки двора выезжают поверх рендеров. Анимации управляются скроллом, а не временем: человек сам задаёт темп и ничего не ждёт.</p>
+          <h3 style="margin:14px 0">Скролл-анимации, встроенные в айдентику</h3>
+          <p>Чтобы длинная страница не воспринималась статичным полотном, я продумал 8 скролл-сцен: звезда из фирменного паттерна раскрывается и открывает следующий кадр, показатели квартала сменяются по одному рядом с генпланом, а карточки двора и холлов плавно выезжают поверх рендеров. Анимации привязаны к скроллу, поэтому пользователь сам управляет темпом просмотра.</p>
         </div>
         <video data-src="assets/video/01-hero-star.mp4" poster="assets/video/01-hero-star.jpg" muted loop playsinline preload="none" width="1440" height="900"></video>
       </div>
@@ -428,14 +416,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sec-head">
       <div>
         <div class="kicker">Дизайн</div>
-        <h2>Как каждый блок ведёт к покупке</h2>
+        <h2>Как устроена визуальная система по экранам</h2>
       </div>
       <div>
-        <p class="lead">Под каждым экраном — зачем этот блок на сайте. Метки показывают, на что он работает:</p>
+        <p class="lead">Разбор ключевых экранов с точки зрения графики, интерфейсных решений и анимации. Метки показывают главный приём блока:</p>
         <div class="legend">
-          <div><span class="tag t-trust">Доверие</span> снимает страх «обманут, не достроят»</div>
-          <div><span class="tag t-want">Желание</span> хочется жить именно здесь</div>
-          <div><span class="tag t-buy">К покупке</span> убирает барьер перед заявкой</div>
+          <div><span class="tag t-trust">Композиция</span> сетка, фирменные формы и баланс</div>
+          <div><span class="tag t-want">Моушн</span> скролл-сцены и динамика экранов</div>
+          <div><span class="tag t-buy">Интерфейс</span> сложные модули, типографика и адаптив</div>
         </div>
       </div>
     </div>
@@ -444,24 +432,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="media"><img src="assets/img/d-01-hero.webp" alt="Первый экран сайта Терника: «Тишина имеет адрес»" width="2000" height="1250" loading="lazy"></div>
       <div class="media"><video data-src="assets/video/02-happiness-story.mp4" poster="assets/video/02-happiness-story.jpg" muted loop playsinline preload="none" width="1440" height="900"></video></div>
       <figcaption class="cap">
-        <h3>Первый экран и история<span class="tags"><span class="tag t-want">Желание</span><span class="tag t-trust">Доверие</span></span></h3>
-        <p>Продаём не квадратные метры, а образ жизни: тишину и природу рядом с городом. Сразу под эмоцией — конкретика: статус продаж и срок сдачи. Застройщик, который называет сроки на первом экране, вызывает больше доверия, чем тот, кто их прячет.<span class="anim">Анимация: история названия квартала разворачивается сменой сцен на скролле</span></p>
+        <h3>Первый экран и история<span class="tags"><span class="tag t-trust">Композиция</span><span class="tag t-want">Моушн</span></span></h3>
+        <p>Асимметричная композиция держится на вырезе-звезде, который впускает рендер двора прямо в тёплый молочный фон первого экрана. Слева — крупный заголовок и форма, справа — фирменный орнамент и тезисы: экран остаётся лёгким, несмотря на объём информации.<span class="anim">Анимация: при скролле звезда раскрывает следующую сцену и переводит в историю квартала</span></p>
       </figcaption>
     </figure>
 
     <figure class="shot rv">
       <div class="media"><video data-src="assets/video/03-numbers.mp4" poster="assets/video/03-numbers.jpg" muted loop playsinline preload="none" width="1440" height="900"></video></div>
       <figcaption class="cap">
-        <h3>Терника в цифрах<span class="tags"><span class="tag t-trust">Доверие</span></span></h3>
-        <p>2,99 га, 5 строений, 771 квартира. Масштаб проекта — аргумент надёжности. Цифры вместо прилагательных: покупатель сам делает вывод.<span class="anim">Анимация: цифры появляются по одной, чтобы каждая запомнилась</span></p>
+        <h3>Терника в цифрах<span class="tags"><span class="tag t-trust">Композиция</span><span class="tag t-want">Моушн</span></span></h3>
+        <p>Двухколоночная раскладка объединяет лаконичную типографику показателей слева и крупный генплан квартала со скруглёнными углами и фирменными метками корпусов справа. Активная строка выделяется контрастом и бордовой звездой-маркером.<span class="anim">Анимация: показатели сменяются по одному на скролле, удерживая фокус на каждой цифре</span></p>
       </figcaption>
     </figure>
 
     <figure class="shot rv">
       <div class="media"><img src="assets/img/d-06-map.webp" alt="Интерактивная карта района с фильтром по времени в пути" width="2000" height="1250" loading="lazy"></div>
       <figcaption class="cap">
-        <h3>Интерактивная карта района<span class="tags"><span class="tag t-trust">Доверие</span></span></h3>
-        <p>Не обещаем «развитую инфраструктуру», а показываем каждую школу и поликлинику. Фильтр по времени в пути пешком и на машине. Покупатель проверяет сам — и верит, потому что ничего не скрыто.</p>
+        <h3>Интерактивная карта района<span class="tags"><span class="tag t-buy">Интерфейс</span><span class="tag t-trust">Композиция</span></span></h3>
+        <p>Карта полностью адаптирована под цветовую палитру сайта: спокойная бежево-оливковая подложка не спорит с бордовыми и тёмно-оливковыми пинами. Слева закреплена полупрозрачная панель с переключателями, слайдерами времени в пути и сеткой из 15 категорий.</p>
       </figcaption>
     </figure>
 
@@ -473,8 +461,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="media"><img src="assets/img/d-12-sports-courtyard.webp" alt="Спортивный двор" width="2000" height="1250" loading="lazy"></div>
       </div>
       <figcaption class="cap">
-        <h3>Двор без машин и закрытая территория<span class="tags"><span class="tag t-want">Желание</span></span></h3>
-        <p>Бьём в главный страх семьи с детьми — безопасность во дворе. «Можно отпустить ребёнка гулять одного» сильнее любого рендера.<span class="anim">Анимация: карточки площадок выезжают поверх рендера — двор «оживает» на скролле</span></p>
+        <h3>Преимущества и двор-парк<span class="tags"><span class="tag t-trust">Композиция</span><span class="tag t-want">Моушн</span></span></h3>
+        <p>Оливковый фон с контурными и залитыми карточками задаёт смену ритма перед серией полноэкранных рендеров двора. Текст вынесен на мягкие полупрозрачные и молочные геометрические маски в форме лепестка — они сохраняют читаемость и оставляют открытой ключевую часть иллюстрации.<span class="anim">Анимация: карточки зон и площадок плавно выезжают поверх рендеров при прокрутке</span></p>
       </figcaption>
     </figure>
 
@@ -482,8 +470,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="media"><video data-src="assets/video/04-architecture.mp4" poster="assets/video/04-architecture.jpg" muted loop playsinline preload="none" width="1440" height="900"></video></div>
       <div class="media"><video data-src="assets/video/06-lobbies.mp4" poster="assets/video/06-lobbies.jpg" muted loop playsinline preload="none" width="1440" height="900"></video></div>
       <figcaption class="cap">
-        <h3>Архитектура и холлы<span class="tags"><span class="tag t-want">Желание</span></span></h3>
-        <p>Выноски на фасаде объясняют, за что покупатель платит: авторская архитектура, дизайнерские входные группы. Так цена воспринимается как оправданная, а не завышенная.<span class="anim">Анимация: фасад раскрывается внутри звезды, пространства холла появляются по очереди — как прогулка от входа до лифта</span></p>
+        <h3>Архитектура и холлы<span class="tags"><span class="tag t-trust">Композиция</span><span class="tag t-want">Моушн</span></span></h3>
+        <p>Рендер архитектуры дополнен аккуратными тёмными выносками с направляющими линиями, разведёнными по свободным зонам кадра. В блоке холлов использован размытый интерьерный фон и шахматная подача пронумерованных карточек с крупными фото.<span class="anim">Анимация: фасад раскрывается через звезду, а карточки холлов сменяют друг друга, создавая эффект прогулки от входа до лифтов</span></p>
       </figcaption>
     </figure>
 
@@ -494,24 +482,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="media"><img src="assets/img/d-19-pre-finish.webp" alt="Стандарт предчистовой отделки" width="2000" height="1250" loading="lazy"></div>
       </div>
       <figcaption class="cap">
-        <h3>Планировки и стандарт отделки<span class="tags"><span class="tag t-trust">Доверие</span></span></h3>
-        <p>Список того, что будет в квартире при получении ключей: стяжка, подготовленные стены, окна, дверь, счётчики. Снимает страх скрытых расходов — покупатель заранее знает, что получит.<span class="anim">Анимация: звезда «открывает дверь» в квартиру и подводит к выбору планировки</span></p>
+        <h3>Планировки и стандарт отделки<span class="tags"><span class="tag t-trust">Композиция</span><span class="tag t-buy">Интерфейс</span></span></h3>
+        <p>Четыре формата квартир разложены в ровную сетку 2×2 с чертежами, перекрашенными в фирменные цвета квартала. В блоке отделки реальная фотография уравновешена списком с авторскими линейными иконками и аккуратной типографической иерархией.<span class="anim">Анимация: фирменная звезда переводит в раздел планировок, а пункты отделки мягко проявляются по очереди</span></p>
       </figcaption>
     </figure>
 
     <figure class="shot rv">
       <div class="media"><img src="assets/img/d-18-catalog.webp" alt="Каталог свободных квартир" width="2000" height="1250" loading="lazy"></div>
       <figcaption class="cap">
-        <h3>Каталог свободных квартир<span class="tags"><span class="tag t-trust">Доверие</span><span class="tag t-buy">К покупке</span></span></h3>
-        <p>Только реально доступные квартиры с актуальными данными — 171 квартира на старте. Покупатель видит честную картину и выбирает конкретную квартиру, а заявка уходит менеджеру уже с её номером.</p>
+        <h3>Каталог квартир<span class="tags"><span class="tag t-buy">Интерфейс</span></span></h3>
+        <p>Трёхколоночная модульная сетка на тёплом светлом фоне делает карточки лёгкими для сравнения: наверху — чистый чертёж планировки и мини-схема этажа, в центре — площадь и характеристики, внизу — пара контрастных кнопок в фирменных цветах.</p>
       </figcaption>
     </figure>
 
     <figure class="shot rv">
       <div class="media"><img src="assets/img/d-20-how-to-buy.webp" alt="Способы покупки: оплата, рассрочка, ипотека" width="2000" height="1250" loading="lazy"></div>
       <figcaption class="cap">
-        <h3>Как купить<span class="tags"><span class="tag t-buy">К покупке</span></span></h3>
-        <p>Самый важный блок для решения. Рассрочка 0%, ипотека от 6%, платёж от 50 000 ₽/мес — покупатель сразу видит, что квартира ему по карману. Бронь цены на 2 месяца снимает барьер «сначала надо продать своё жильё».</p>
+        <h3>Способы покупки<span class="tags"><span class="tag t-trust">Композиция</span><span class="tag t-buy">Интерфейс</span></span></h3>
+        <p>Винно-бордовые карточки на молочном фоне создают самый насыщенный цветовой акцент на странице. Внутри каждой карточки выдержаны единые поля, нумерованная структура текста и выровненные по нижнему краю светлые кнопки.</p>
       </figcaption>
     </figure>
 
@@ -519,8 +507,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="media"><video data-src="assets/video/08-developer.mp4" poster="assets/video/08-developer.jpg" muted loop playsinline preload="none" width="1440" height="900"></video></div>
       <div class="media"><img src="assets/img/d-22-contacts.webp" alt="Контакты и офис продаж" width="2000" height="1250" loading="lazy"></div>
       <figcaption class="cap">
-        <h3>Застройщик и офис продаж<span class="tags"><span class="tag t-trust">Доверие</span><span class="tag t-buy">К покупке</span></span></h3>
-        <p>В новостройке покупают не квартиру, а обещание застройщика. Поэтому показываем ещё 5 его проектов, юрлицо, ИНН и проектную декларацию, а в контактах — реальный офис с кнопкой «Построить маршрут».<span class="anim">Анимация: проекты застройщика собираются вокруг логотипа — масштаб компании виден без слов</span></p>
+        <h3>Застройщик и контакты<span class="tags"><span class="tag t-trust">Композиция</span><span class="tag t-want">Моушн</span></span></h3>
+        <p>Пять проектов застройщика оформлены в вогнутые маски-звёзды и выстроены вокруг центрального логотипа. Финальный блок контактов собран в аккуратную трёхколоночную карточку с тонкими вертикальными разделителями поверх фирменного орнамента.<span class="anim">Анимация: карточки проектов собираются вокруг логотипа в процессе скролла</span></p>
       </figcaption>
     </figure>
 
@@ -532,14 +520,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="phone"><video data-src="assets/video/m02-find-apartment.mp4" poster="assets/video/m02-find-apartment.jpg" muted loop playsinline preload="none" width="780" height="1688"></video></div>
       </div>
       <figcaption class="cap">
-        <h3>Мобильная версия<span class="tags"><span class="tag t-buy">К покупке</span></span></h3>
-        <p>71% посетителей видят сайт с телефона, поэтому мобильная версия — основная, а не урезанная. Все анимации, карта и каталог работают так же, как на десктопе.</p>
+        <h3>Мобильная версия<span class="tags"><span class="tag t-buy">Интерфейс</span><span class="tag t-want">Моушн</span></span></h3>
+        <p>Для смартфонов пересобраны все сложные модули без упрощения визуального языка: сохранены скролл-анимации звезды, фильтры карты спрятаны в компактную плашку сверху, а карточки планировок выстроены в чистую одноколоночную ленту с удобными зонами нажатия.</p>
       </figcaption>
     </figure>
 
     <div class="motion-note rv">
-      <h3>Анимации здесь&nbsp;— не украшение</h3>
-      <p>Они управляются скроллом, рассказывают историю квартала по шагам и удерживают внимание на длинной странице, чтобы человек дошёл до планировок и условий покупки.</p>
+      <h3>Анимации здесь&nbsp;— часть дизайн-системы</h3>
+      <p>Все переходы построены на геометрии фирменной звезды и управляются скроллом: они связывают разнородные секции в цельное повествование и задают комфортный ритм на длинной странице.</p>
     </div>
   </div>
 </section>
@@ -549,46 +537,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="kicker">Результат</div>
-        <h2>85 заявок за первый месяц</h2>
+        <div class="kicker">Итог</div>
+        <h2>Цельный визуальный образ жилого квартала</h2>
       </div>
-      <p class="lead">Сайт сам закрывает возражения «далеко», «непонятно, что в продаже», «не потяну» и «а вдруг не достроят» — поэтому застройщик может запускать рекламу на холодную аудиторию.</p>
+      <p class="lead">Вместо типового сайта новостройки получилась выразительная дизайн-система, где фирменный паттерн, кастомные модули карты и каталога, скролл-анимации и адаптив работают в одном визуальном языке.</p>
     </div>
     <div class="ba">
-      <div class="rv"><small>Было</small><p>Рендеры, планировки в PDF и задача открыть продажи нового квартала не в центре города.</p></div>
-      <div class="rv"><small>Стало</small><p>Сайт, который ведёт от эмоции к конкретной квартире и на каждом шаге даёт повод доверять.</p></div>
-      <div class="rv"><small>Что дало</small><p>Отдел продаж получает заявки с выбранной квартирой и понятным запросом, а не просто телефоны.</p></div>
+      <div class="rv"><small>На старте</small><p>Фирменный стиль природного квартала, архитектурные рендеры, тексты и готовая структура страницы от команды проекта.</p></div>
+      <div class="rv"><small>Что сделал в дизайне</small><p>Выстроил дизайн-систему на основе мотива звезды, оформил 17 блоков, кастомную карту, каталог с перекрашенными планировками, 8 скролл-сцен и адаптив.</p></div>
+      <div class="rv"><small>Итог для проекта</small><p>Узнаваемый, чистый и динамичный сайт, в котором сложные интерфейсные блоки гармонично вписаны в характер бренда на ПК и смартфоне.</p></div>
     </div>
     <div class="stats">
-      <div class="stat rv"><b>2 586</b><span>сессий</span></div>
-      <div class="stat rv"><b>85</b><span>заявок</span></div>
-      <div class="stat rv"><b>3,29%</b><span>конверсия в заявку</span></div>
-      <div class="stat rv"><b>71%</b><span>трафика с мобильных</span></div>
+      <div class="stat rv"><b>17</b><span>индивидуальных блоков</span></div>
+      <div class="stat rv"><b>8</b><span>скролл-анимаций</span></div>
+      <div class="stat rv"><b>15</b><span>категорий иконок на карте</span></div>
+      <div class="stat rv"><b>100%</b><span>кастомный UI и адаптив</span></div>
     </div>
-    <div class="chart rv">
-      <div class="chart-head"><strong>Заявки по дням</strong><span>Пик — 26 заявок за день при конверсии 6,4%</span></div>
-      <div class="bars" id="bars"></div>
-      <div class="days" id="days"></div>
-    </div>
-    <p class="src">Статистика сайта за 28.09–28.10.2026. Продажи открылись 15 октября.</p>
   </div>
 </section>
 
 <!-- 7. Отзыв -->
 <section id="review">
   <div class="wrap">
-    <div class="kicker">Отзыв клиента</div>
+    <div class="kicker">Отзыв о работе</div>
     <figure class="review rv">
       <div class="review-photo"><img src="assets/img/review-andrey.webp" alt="Андрей Дворянкин" width="800" height="960" loading="lazy"></div>
       <div>
         <div class="q-mark" aria-hidden="true">“</div>
         <blockquote>
-          <p class="q-lead">Как маркетологу застройщика, мне был нужен не просто красивый сайт для квартала «Терника», а инструмент, который приводит покупателей.</p>
-          <p>Максим продумал структуру, грамотно показал преимущества квартала, сделал удобный выбор квартир и уделил особое внимание мобильной версии.</p>
-          <p>Отдельно отмечу результат: 85 заявок за первый месяц. Для нас это показатель того, что сайт не только хорошо выглядит, но и решает реальные маркетинговые задачи.</p>
-          <p>Всегда был на связи, быстро вносил правки и предлагал решения с учётом наших пожеланий. Результатом полностью довольны и смело рекомендуем к сотрудничеству.</p>
+          <p class="q-lead">Для квартала «Терника» нам был нужен выразительный и аккуратный дизайн, который раскроет характер бренда и сделает длинную страницу визуально лёгкой.</p>
+          <p>Максим перевёл готовую структуру и фирменный стиль в цельную дизайн-систему: органично встроил скролл-анимации, аккуратно оформил карту района и каталог квартир, уделил особое внимание мобильной версии.</p>
+          <p>Всегда был на связи, быстро вносил правки и предлагал сильные визуальные решения с учётом наших пожеланий. Результатом полностью довольны и смело рекомендуем к сотрудничеству.</p>
         </blockquote>
-        <figcaption class="who"><b>Андрей Дворянкин</b><span>Маркетолог, АВТОР новой жизни — застройщик квартала «Терника»</span><a class="tg" href="https://t.me/AnDnA" target="_blank" rel="noopener">@AnDnA в Telegram ↗</a></figcaption>
+        <figcaption class="who"><b>Андрей Дворянкин</b><span>Маркетолог проекта «Терника»</span><a class="tg" href="https://t.me/AnDnA" target="_blank" rel="noopener">@AnDnA в Telegram ↗</a></figcaption>
       </div>
     </figure>
   </div>
@@ -604,7 +585,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="cta rv">
       <div class="kicker">Давайте обсудим ваш проект</div>
       <h2>Напишите слово <em>«Квартал»</em></h2>
-      <p class="lead">И я бесплатно разберу сайт вашего ЖК: покажу 3 места, где покупатели уходят, так и не оставив заявку.</p>
+      <p class="lead">И я бесплатно разберу сайт вашего ЖК: предложу 3 дизайнерские идеи, как улучшить визуальную подачу, композицию и удобство интерфейса.</p>
       <div class="links">
         <a class="btn" href="https://t.me/maksimkotsar" target="_blank" rel="noopener">Telegram</a>
         <a class="btn ghost" href="mailto:maksim.kotsar.22@gmail.com?subject=%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB">maksim.kotsar.22@gmail.com</a>
@@ -624,17 +605,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 (() => {
-  const leads = [['09.10',1],['10.10',0],['11.10',0],['12.10',0],['13.10',0],['14.10',1],['15.10',1],['16.10',5],['17.10',2],['18.10',1],['19.10',6],['20.10',26],['21.10',20],['22.10',7],['23.10',6],['24.10',1],['25.10',2],['26.10',2],['27.10',2],['28.10',2]];
-  const max = Math.max(...leads.map(l => l[1]));
-  const bars = document.getElementById('bars'), days = document.getElementById('days');
-  leads.forEach(([d, v]) => {
-    const col = document.createElement('div');
-    if (!v) col.className = 'zero';
-    col.innerHTML = `${v ? `<b>${v}</b>` : ''}<i style="height:${Math.max(1.5, v / max * 88)}%"></i>`;
-    bars.appendChild(col);
-    const s = document.createElement('span'); s.textContent = d; days.appendChild(s);
-  });
-
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
