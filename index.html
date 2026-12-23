@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ternika — real estate website case study</title>
-<meta name="description" content="How the Ternika residential community website brought 85 leads in its first month of sales: structure, decisions and design.">
+<title>Ternika — residential community website design case study</title>
+<meta name="description" content="UI/UX design case study for the Ternika residential community website: a brand-pattern visual system, scroll-driven motion, custom neighborhood map, apartment catalog, and responsive layouts.">
 <style>
 @font-face{font-family:Intro;src:url(assets/fonts/Intro-Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Intro;src:url(assets/fonts/Intro-Book.woff) format("woff");font-weight:300;font-display:swap}
@@ -27,10 +27,11 @@ h2{font-size:clamp(32px,4.6vw,58px)}
 h3{font-size:clamp(21px,2.1vw,26px);line-height:1.2}
 p{margin:0 0 1em}
 .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.kicker::before{content:"";width:9px;height:9px;background:var(--wine);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.kicker::before{content:"";width:9px;height:9px;flex:none;align-self:flex-start;margin-top:.34em;background:var(--wine);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .lead{font-size:clamp(19px,1.8vw,23px);line-height:1.5;color:var(--ink)}
 .muted{color:var(--muted)}
 section{padding:clamp(72px,10vw,140px) 0}
+section[id]{scroll-margin-top:64px}
 section+section{border-top:1px solid var(--line)}
 .sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
 .sec-head p:last-child{margin-bottom:0}
@@ -88,7 +89,9 @@ a.media.teaser{display:block}
 .hb-meta .res{background:var(--wine);color:#F3EDE1}
 .hb-meta .res small,.hb-meta .res span{color:rgba(243,237,225,.75)}
 .hb-meta .res strong{font-size:22px}
-@media (max-width:860px){.hb-top{grid-template-columns:1fr}.hb-right{justify-self:start}.hb-meta{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.hb-top{grid-template-columns:1fr}.hb-right{justify-self:start}.hb-meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){.hb-meta{gap:10px}.hb-meta div{padding:16px 15px 18px;border-radius:16px}.hb-meta strong{font-size:16.5px}.hb-meta .res strong{font-size:18px}.hb-meta span{font-size:13.5px}}
+@media (max-width:360px){.hb-meta div{padding:14px 13px 16px}.hb-meta small{font-size:10.5px;letter-spacing:.1em}.hb-meta strong{font-size:15.5px}.hb-meta .res strong{font-size:16.5px}}
 
 /* task */
 .obj-intro{max-width:760px;font-size:16px;color:var(--muted);margin:0 0 24px}
@@ -106,6 +109,7 @@ a.media.teaser{display:block}
 .journey span{background:var(--paper);border-radius:999px;padding:10px 18px;font-size:15.5px;font-weight:700}
 .journey span:last-child{background:var(--wine);color:#F3EDE1}
 .journey em{font-style:normal;color:var(--olive)}
+@media (max-width:560px){.journey{gap:8px;margin-bottom:32px}.journey span{padding:8px 14px;font-size:14.5px}}
 .wires{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);gap:16px}
 .wire-col{display:flex;flex-direction:column;gap:16px}
 .wire{margin:0;display:flex;flex-direction:column}
@@ -131,8 +135,9 @@ a.media.teaser{display:block}
 @media (max-width:860px){.decisions{grid-template-columns:1fr}.dec.wide{grid-template-columns:1fr}}
 
 /* design */
-.legend{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:8px}
-.legend div{display:flex;gap:10px;align-items:baseline;font-size:15.5px;max-width:360px}
+.legend{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:10px 16px;margin:0;font-size:15.5px}
+.legend dd{margin:0;line-height:1.45;text-wrap:balance}
+@media (max-width:400px){.legend{gap:10px 12px;font-size:14.5px}}
 .tag{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 12px;white-space:nowrap;line-height:1}
 .t-trust{background:var(--forest);color:#F3EDE1}
 .t-want{background:var(--olive);color:#F3EDE1}
@@ -171,33 +176,8 @@ a.media.teaser{display:block}
 .stat b{display:block;font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.02em}
 .stat span{display:block;margin-top:10px;font-size:15.5px;opacity:.85}
 @media (max-width:860px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:380px){.stat{padding:22px 18px}.stat b{font-size:34px}}
-.chart{background:var(--paper);border-radius:var(--r);padding:clamp(24px,3vw,40px);margin-top:16px}
-.chart-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.chart-head strong{font-size:18px}
-.chart-head span{color:var(--wine);font-weight:700;font-size:15.5px}
-.bars{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px;align-items:end;height:240px;border-bottom:1.5px solid var(--line)}
-.bars div{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.bars i{display:block;width:100%;background:var(--wine);border-radius:6px 6px 0 0;min-height:3px;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.bars div.zero i{background:rgba(127,34,41,.2)}
-.bars b{font-size:13px;margin-bottom:5px}
-.days{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px;margin-top:8px;font-size:12px;color:var(--muted);text-align:center}
-@media (max-width:640px){.days span{visibility:hidden;white-space:nowrap}.days span:nth-child(5n+2){visibility:visible}.bars{gap:3px;height:200px}.days{gap:3px}.bars b{font-size:10px}}
-.src{font-size:14px;color:var(--muted);margin-top:16px}
-
-/* review */
-.review{margin:0;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:stretch;background:var(--paper);border-radius:var(--r);padding:clamp(20px,3vw,40px) clamp(24px,5vw,72px) clamp(20px,3vw,40px) clamp(20px,3vw,40px)}
-.review-photo{border-radius:calc(var(--r) - 6px);overflow:hidden;min-height:360px}
-.review>div:last-child{display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,2vw,28px) 0}
-.review-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.q-mark{font-size:88px;line-height:.6;height:40px;font-weight:700;color:var(--wine)}
-.review blockquote{margin:0;max-width:760px}
-.review blockquote p{font-size:17px;line-height:1.65;color:#4a4b3a;margin:0 0 14px}
-.review .q-lead{font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--ink);font-weight:700;margin-bottom:22px}
-.review .who{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
-.review .who b{display:block;font-size:17px;color:var(--ink)}
-.review .who .tr{display:block;margin-top:6px;font-size:13px;font-style:italic;opacity:.8}
-@media (max-width:760px){.review{grid-template-columns:minmax(0,1fr);padding:16px 16px 28px}.review-photo{aspect-ratio:1;min-height:0}.review>div:last-child{padding:0 8px}}
+@media (max-width:560px){.stats{gap:10px}.stat{padding:20px 16px;border-radius:18px}.stat b{font-size:36px}.stat span{font-size:14px;line-height:1.35;margin-top:8px}}
+@media (max-width:360px){.stat{padding:18px 14px}.stat b{font-size:32px}.stat span{font-size:13.5px}}
 
 /* contact */
 /* full-bleed photo; the text sits on the empty sky (left on desktop, top on mobile) */
@@ -222,17 +202,20 @@ section.contact{position:relative;padding:0;border-top:0;overflow:hidden;color:#
 .sign{margin:40px 0 0;font-size:15px;color:rgba(255,255,255,.75)}
 .sign b{display:block;color:#fff;font-size:18px;margin-bottom:2px}
 @media (max-width:860px){
-  section.contact{min-height:calc(100vw * 2000 / 751);align-items:flex-start}
-  .contact-bg img{inset:0;width:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:none;mask-image:none}
-  .contact-grid{padding-top:56px}
+  section.contact{min-height:calc(100vw * 2000 / 751);align-items:flex-start;background:linear-gradient(180deg,rgb(3,89,115),rgb(16,117,140) 35%,rgb(35,134,160) 60%)}
+  .contact-bg img{inset:auto 0 0 0;top:auto;width:100%;height:auto;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
+  .contact-grid{padding-top:48px;padding-bottom:calc(100vw * 1.18)}
+  .links{margin-top:26px}
+  .sign{margin-top:28px}
 }
+@media (max-width:360px){.contact .btn{padding:12px 16px;font-size:14px;max-width:100%}}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bars i{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* section menu */
 .nav{display:flex;gap:2px;margin-left:auto}
@@ -272,8 +255,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .t-want{color:var(--olive) !important}
 .t-buy{color:var(--wine) !important}
 .cap h3 .tags{gap:14px !important}
-.review .who .tg{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:10px;font-size:15px;font-weight:700;color:var(--wine);text-decoration:none;border-bottom:1px solid currentColor}
-.review .who .tg:hover{color:var(--ink)}
 </style>
 <link rel="icon" href="assets/img/favicon.svg?v=1" type="image/svg+xml">
 </head>
@@ -282,13 +263,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="bar">
   <div class="wrap">
     <span class="name-ph"><img src="assets/img/maksim-avatar.webp?v=10282339" alt="" width="30" height="30">Maksim Kotsar<em> · websites for real estate developers</em></span>
-    <nav class="nav" aria-label="Sections"><a href="#task">Challenge</a><a href="#process">Process</a><a href="#decisions">Decisions</a><a href="#design">Design</a><a href="#result">Results</a><a href="#review">Testimonial</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="#task">Challenge</a><a href="#process">Process</a><a href="#decisions">Decisions</a><a href="#design">Design</a><a href="#result">Outcome</a></nav>
     <div class="bar-r">
       <a class="btn" href="#contact">Contact me</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-open="Open menu" data-close="Close menu"><i></i></button>
     </div>
   </div>
-  <nav class="menu" id="menu" aria-label="Sections"><small>Sections</small><a href="#task">Challenge</a><a href="#process">Process</a><a href="#decisions">Decisions</a><a href="#design">Design</a><a href="#result">Results</a><a href="#review">Testimonial</a><a class="btn" href="#contact">Contact me</a></nav>
+  <nav class="menu" id="menu" aria-label="Sections"><small>Sections</small><a href="#task">Challenge</a><a href="#process">Process</a><a href="#decisions">Decisions</a><a href="#design">Design</a><a href="#result">Outcome</a><a class="btn" href="#contact">Contact me</a></nav>
   <div class="progress" aria-hidden="true"></div>
 </header>
 
@@ -298,20 +279,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="hb-top">
       <div>
-        <div class="kicker">Case study · Residential community website</div>
-        <h1><span class="hb-name">Ternika</span><span class="hb-sub">a nature-quarter website for a real estate developer</span></h1>
+        <div class="kicker">Case study · UI/UX design · Residential community website</div>
+        <h1><span class="hb-name">Ternika</span><span class="hb-sub">website design for a nature-inspired residential quarter</span></h1>
       </div>
       <div class="hb-right">
-        <p class="lead">A new 771-unit community: 5 buildings on 7.4 acres around a car-free park courtyard. The website became the sales team's main tool at launch: paid traffic lands here, and buyers pick an apartment and send a request right on the site.</p>
+        <p class="lead">On this project I led the UI/UX design: I translated the community's brand identity and the team's prepared structure into a cohesive visual system — complete with scroll-driven animations, a custom-styled neighborhood map, apartment catalog UI, and responsive layouts.</p>
         <a class="site-link" href="https://ternika.kotsardesign.com/" target="_blank" rel="noopener">View the live site <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <a class="media teaser" href="https://ternika.kotsardesign.com/" target="_blank" rel="noopener" aria-label="Open the Ternika website"><img src="assets/img/mockup-hero.webp?v=10282339" alt="The Ternika website on a laptop screen" width="1672" height="941"></a>
     <div class="hb-meta">
-      <div><small>Client</small><strong>AUTHOR of a New Life</strong><span>real estate developer</span></div>
-      <div><small>My role</small><strong>UI/UX design</strong><span>structure, wireframes, visual design, responsive, motion</span></div>
-      <div><small>Features</small><strong>Map and catalog</strong><span>interactive neighborhood map and a live catalog of available units</span></div>
-      <div class="res"><small>Result</small><strong>85 leads</strong><span>in the first month, 3.29% conversion</span></div>
+      <div><small>Project</small><strong>Ternika</strong><span>AUTHOR of a New Life</span></div>
+      <div><small>My role</small><strong>UI/UX designer</strong><span>visual system, layouts, motion, responsive</span></div>
+      <div><small>Starting point</small><strong>Brand &amp;&nbsp;structure</strong><span>prepared copy, renders, and identity from the team</span></div>
+      <div class="res"><small>Outcome</small><strong>Design system</strong><span>17 blocks, 8 scroll scenes, responsive down to 320&nbsp;px</span></div>
     </div>
   </div>
 </div>
@@ -322,16 +303,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sec-head">
       <div>
         <div class="kicker">Challenge</div>
-        <h2>Sell a community that doesn't exist yet</h2>
+        <h2>Turn a long real estate site into a cohesive visual story</h2>
       </div>
-      <p class="lead">Design a website that sells the community instead of just showing renders, and sends the sales team warm leads with a clear request.</p>
+      <p class="lead">Bring a wide mix of content — architectural renders, courtyards, a neighborhood map, floor plans, and a unit catalog — into one recognizable, uncluttered interface.</p>
     </div>
-    <p class="obj-intro">The audience is families aged 28–45 buying their first or a bigger home and comparing several developments at once. Off-plan buyers pay for something that hasn't been built, so the site's real job is trust — and answering four objections before the first call with sales:</p>
+    <p class="obj-intro">Real estate websites often end up as repetitive walls of renders and dry tables. For Ternika, the design needed to solve four challenges:</p>
     <div class="objections">
-      <div class="obj rv"><div class="q">“It's too far”</div><p>The community is outside the city center. Buyers don't know what's nearby.</p></div>
-      <div class="obj rv"><div class="q">“That unit isn't available”</div><p>Floor plans on developer websites rarely match what's actually for sale.</p></div>
-      <div class="obj rv"><div class="q">“Can I afford it?”</div><p>Prices and payment options are unclear.</p></div>
-      <div class="obj rv"><div class="q">“Will they finish it?”</div><p>The biggest fear in buying off-plan is trusting the developer.</p></div>
+      <div class="obj rv"><div class="q">Distinctive character</div><p>Extend the nature-quarter identity onto the web by tying the warm palette, typography, and four-pointed star motif into a single visual system.</p></div>
+      <div class="obj rv"><div class="q">Clarity in complex UI</div><p>Design clean interfaces for a 331-pin map, unit catalog cards, floor-plan types, and payment options without overwhelming the screen.</p></div>
+      <div class="obj rv"><div class="q">Pacing on a long page</div><p>Keep a multi-section layout engaging through scroll-driven transitions and alternating visual rhythms instead of static stacks.</p></div>
+      <div class="obj rv"><div class="q">Comfort on mobile</div><p>Adapt layered renders, facade callouts, filterable maps, and apartment cards cleanly all the way down to 320&nbsp;px.</p></div>
     </div>
   </div>
 </section>
@@ -342,79 +323,79 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sec-head">
       <div>
         <div class="kicker">Process</div>
-        <h2>Logic first, visuals second</h2>
+        <h2>From prepared structure to a visual system and motion</h2>
       </div>
-      <p class="lead">I built the page around the buyer's journey. Each section had to answer one specific buyer question before it got a design.</p>
+      <p class="lead">Joining the team as the UI/UX designer, I took the prepared structure and copy and built out the layout grid, custom interfaces for the map and catalog, scroll choreography, and responsive breakpoints.</p>
     </div>
     <div class="journey rv">
-      <span>Emotion</span><em>→</em><span>Facts</span><em>→</em><span>Where is it</span><em>→</em><span>Which unit</span><em>→</em><span>How to pay</span><em>→</em><span>Who builds it</span><em>→</em><span>Request</span>
+      <span>Inputs</span><em>→</em><span>Grid &amp; pacing</span><em>→</em><span>Visual language</span><em>→</em><span>Map &amp; catalog UI</span><em>→</em><span>Scroll motion</span><em>→</em><span>Responsive</span>
     </div>
     <div class="wires">
       <figure class="wire tall rv">
-        <div class="media"><img src="assets/img/proto-1-structure.webp?v=10282339" alt="Low-fidelity wireframe of the homepage structure" width="1600" height="4352" loading="lazy"></div>
-        <figcaption>Homepage structure: from the offer to contacts</figcaption>
+        <div class="media"><img src="assets/img/proto-1-structure.webp?v=10282339" alt="Layout grid wireframe of the homepage" width="1600" height="4352" loading="lazy"></div>
+        <figcaption>Homepage layout grid: screen rhythm and section proportions</figcaption>
       </figure>
       <div class="wire-col">
         <figure class="wire rv">
-          <div class="media"><img src="assets/img/proto-2-map.webp?v=10282339" alt="Low-fidelity wireframe of the neighborhood map with filters" width="1600" height="1000" loading="lazy"></div>
-          <figcaption>Neighborhood map: filter by travel time and category</figcaption>
+          <div class="media"><img src="assets/img/proto-2-map.webp?v=10282339" alt="Interface wireframe of the neighborhood map and filter panel" width="1600" height="1000" loading="lazy"></div>
+          <figcaption>Map interface: filter panel layout and pin placement</figcaption>
         </figure>
         <figure class="wire rv">
-          <div class="media"><img src="assets/img/proto-3-catalog.webp?v=10282339" alt="Low-fidelity wireframe of the apartment catalog" width="1600" height="1000" loading="lazy"></div>
-          <figcaption>Catalog: filters and unit cards with two paths — installments or mortgage</figcaption>
+          <div class="media"><img src="assets/img/proto-3-catalog.webp?v=10282339" alt="Interface wireframe of the apartment catalog and card grid" width="1600" height="1000" loading="lazy"></div>
+          <figcaption>Catalog interface: filter bar and modular card grid</figcaption>
         </figure>
       </div>
     </div>
-    <p class="quote-note rv">A wireframe without color or images shows what matters: the order in which buyers get answers. The map and the catalog got the most space because they handle the “too far” and “not available” objections.</p>
+    <p class="quote-note rv">A low-fidelity layout without color or renders lets you test the pacing of a long page and the ergonomics of complex modules — the filterable map and the unit catalog — before polishing graphics and motion.</p>
   </div>
 </section>
 
-<!-- 4. Key decisions -->
+<!-- 4. Design decisions -->
 <section id="decisions">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="kicker">Key decisions</div>
-        <h2>What the research led to</h2>
+        <div class="kicker">Design decisions</div>
+        <h2>One visual language across every screen</h2>
       </div>
-      <p class="lead">Developer websites all make the same promises. Here every promise is replaced with something the buyer can check for themselves.</p>
+      <p class="lead">Instead of disconnected blocks, I built a unified design system where brand geometry, typography, interactive modules, and motion work together.</p>
     </div>
     <div class="decisions">
       <div class="dec rv">
         <div class="n">01</div>
-        <h3>A neighborhood map instead of “great amenities nearby”</h3>
-        <p>Nobody believes “schools and shops nearby”. The map shows 300+ real places: schools, daycare, clinics, sports, cafés, malls. A “15 minutes on foot / by car” filter answers the “too far” objection on its own.</p>
+        <h3>The brand star as a compositional device</h3>
+        <p>The four-pointed star from the blackthorn identity anchors the whole page: it frames the hero render, masks the developer's projects, shapes arched text backdrops, and connects sections as you scroll.</p>
       </div>
       <div class="dec rv">
         <div class="n">02</div>
-        <h3>A catalog synced with the developer's CRM</h3>
-        <p>Floor plans come from the sales team's inventory system and refresh every 15 minutes. Only available units are shown. A request from a unit card reaches the manager with the unit number, size and floor.</p>
+        <h3>Custom-styled neighborhood map</h3>
+        <p>Rather than dropping in a noisy default widget, I styled the map in the site's warm sand-and-olive palette, designed custom pins for 15 categories, and packed 331 places and travel-time sliders into a compact floating panel.</p>
       </div>
       <div class="dec rv">
         <div class="n">03</div>
-        <h3>Different requests for different intents</h3>
-        <p>Instead of one “Contact us” button: “Get floor plans”, “Get a payment quote”, “Get the brochure”, “Check the price”. The sales team instantly knows where each buyer is in the decision.</p>
+        <h3>Clean catalog UI and recolored floor plans</h3>
+        <p>Unit cards sit on a balanced three-column grid with breathing room and clear hierarchy. Floor-plan drawings were recolored to the site's wine-and-olive palette so the catalog feels native to the brand rather than a third-party widget.</p>
       </div>
       <div class="dec rv">
         <div class="n">04</div>
-        <h3>Money explained before the call</h3>
-        <p>Full payment, 0% installments until completion, monthly plans from RUB 50,000, subsidized family mortgage from 6%, and a 2-month price lock. Buyers find their option and call asking “how do I sign up?”</p>
+        <h3>Facade callouts without visual clutter</h3>
+        <p>Architectural and courtyard highlights sit directly over the render in translucent dark pills with thin leader lines and accent dots — easy to scan while keeping the illustration open.</p>
       </div>
       <div class="dec rv">
         <div class="n">05</div>
-        <h3>Mobile first</h3>
-        <p>71% of traffic is mobile. Callouts on the architecture renders never overlap even at 320 px, unit cards scroll one at a time, and the catalog uses lightweight plan previews.</p>
+        <h3>Surface rhythm and typographic hierarchy</h3>
+        <p>Warm cream surfaces, deep olive-forest bands, wine-red cards, and full-bleed renders alternate for contrast. Bold Intro headings act as clear visual landmarks down the long page.</p>
       </div>
       <div class="dec rv">
         <div class="n">06</div>
-        <h3>Built on trust</h3>
-        <p>Completion dates on the first screen. The finish standard as a clear list. The legal entity, tax ID and official project declaration in the open. Whatever buyers want to verify, they find on their own.</p>
+        <h3>Responsive layouts down to 320&nbsp;px</h3>
+        <p>Mobile screens were rethought without watering down the visual style: facade callouts stay clear of each other even at 320&nbsp;px, map filters collapse into a top bar, and catalog cards stack into a clean single column.</p>
       </div>
       <div class="dec wide rv">
         <div>
           <div class="n">07</div>
-          <h3 style="margin:14px 0">Engaging motion that holds attention</h3>
-          <p>A development website is long, and the biggest risk is that people leave halfway. So the page tells the community's story through scroll: a star from the brand pattern (a nod to the blackthorn the community is named after) opens up to reveal the next scene, key numbers appear one by one, courtyard cards slide over the renders. The motion is scroll-driven, not time-based, so visitors set their own pace and never wait.</p>
+          <h3 style="margin:14px 0">Scroll motion rooted in the identity</h3>
+          <p>To keep a long page from feeling static, I designed 8 scroll-driven scenes: the brand-pattern star expands to reveal the next frame, key figures step through beside the site plan, and courtyard and lobby cards glide smoothly over the renders. Because motion is tied to scroll, visitors set their own pace.</p>
         </div>
         <video data-src="assets/video/01-hero-star.mp4?v=10282339" poster="assets/video/01-hero-star.jpg?v=10282339" muted loop playsinline preload="none" width="1440" height="900"></video>
       </div>
@@ -428,15 +409,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sec-head">
       <div>
         <div class="kicker">Design</div>
-        <h2>How every section leads to a sale</h2>
+        <h2>How the visual system works screen by screen</h2>
       </div>
       <div>
-        <p class="lead">Under each screen: why the section is there. The tags show what it works on:</p>
-        <div class="legend">
-          <div><span class="tag t-trust">Trust</span> removes the fear of “will they finish it”</div>
-          <div><span class="tag t-want">Desire</span> makes people want to live here</div>
-          <div><span class="tag t-buy">Action</span> removes the last barrier to a request</div>
-        </div>
+        <p class="lead">A walkthrough of key screens from a graphic, interface, and motion perspective. Labels highlight each block's main focus:</p>
+        <dl class="legend">
+          <dt class="tag t-trust">Composition</dt>
+          <dd>grid, brand geometry, and balance</dd>
+          <dt class="tag t-want">Motion</dt>
+          <dd>scroll scenes and visual pacing</dd>
+          <dt class="tag t-buy">Interface</dt>
+          <dd>modules, typography, and responsive</dd>
+        </dl>
       </div>
     </div>
 
@@ -444,24 +428,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="media"><img src="assets/img/d-01-hero.webp?v=10282339" alt="Ternika website first screen: “Silence lives here”" width="2000" height="1250" loading="lazy"></div>
       <div class="media"><video data-src="assets/video/02-happiness-story.mp4?v=10282339" poster="assets/video/02-happiness-story.jpg?v=10282339" muted loop playsinline preload="none" width="1440" height="900"></video></div>
       <figcaption class="cap">
-        <h3>Hero and story<span class="tags"><span class="tag t-want">Desire</span><span class="tag t-trust">Trust</span></span></h3>
-        <p>We sell a lifestyle, not square meters: quiet and nature next to the city. Right under the emotion come the facts: sales status and completion date. A developer who states deadlines on the first screen earns more trust than one who hides them.<span class="anim">Motion: the story behind the name unfolds through changing scenes on scroll</span></p>
+        <h3>Hero and story<span class="tags"><span class="tag t-trust">Composition</span><span class="tag t-want">Motion</span></span></h3>
+        <p>An asymmetric layout built around a star cutout that brings the courtyard render straight into the warm cream hero. Headline and form sit on the left, brand ornament and key facts on the right — airy despite the amount of content.<span class="anim">Motion: on scroll, the star expands to reveal the next scene and lead into the community story</span></p>
       </figcaption>
     </figure>
 
     <figure class="shot rv">
       <div class="media"><video data-src="assets/video/03-numbers.mp4?v=10282339" poster="assets/video/03-numbers.jpg?v=10282339" muted loop playsinline preload="none" width="1440" height="900"></video></div>
       <figcaption class="cap">
-        <h3>Ternika in numbers<span class="tags"><span class="tag t-trust">Trust</span></span></h3>
-        <p>7.4 acres, 5 buildings, 771 apartments. Scale signals reliability. Numbers instead of adjectives let buyers draw their own conclusion.<span class="anim">Motion: numbers appear one at a time so each one sticks</span></p>
+        <h3>Ternika in numbers<span class="tags"><span class="tag t-trust">Composition</span><span class="tag t-want">Motion</span></span></h3>
+        <p>A two-column composition pairing crisp metric typography on the left with a rounded site plan and branded building tags on the right. The active line stands out with dark contrast and a wine star marker.<span class="anim">Motion: metrics step into focus one by one on scroll so each figure reads cleanly</span></p>
       </figcaption>
     </figure>
 
     <figure class="shot rv">
       <div class="media"><img src="assets/img/d-06-map.webp?v=10282339" alt="Interactive neighborhood map with a travel-time filter" width="2000" height="1250" loading="lazy"></div>
       <figcaption class="cap">
-        <h3>Interactive neighborhood map<span class="tags"><span class="tag t-trust">Trust</span></span></h3>
-        <p>We don't promise “great amenities”, we show every school and clinic, with a travel-time filter on foot and by car. Buyers check for themselves — and believe it, because nothing is hidden.</p>
+        <h3>Interactive neighborhood map<span class="tags"><span class="tag t-buy">Interface</span><span class="tag t-trust">Composition</span></span></h3>
+        <p>The map is fully matched to the site's palette: muted beige-and-olive tiles let the wine and forest-green pins stand out effortlessly. On the left, a translucent panel holds mode toggles, travel-time sliders, and a 15-category grid.</p>
       </figcaption>
     </figure>
 
@@ -473,8 +457,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="media"><img src="assets/img/d-12-sports-courtyard.webp?v=10282339" alt="Sports courtyard" width="2000" height="1250" loading="lazy"></div>
       </div>
       <figcaption class="cap">
-        <h3>Car-free, gated courtyard<span class="tags"><span class="tag t-want">Desire</span></span></h3>
-        <p>Speaks to the main fear of families with kids: safety. “You can let your child play outside alone” beats any render.<span class="anim">Motion: playground cards slide over the render — the courtyard comes alive on scroll</span></p>
+        <h3>Highlights and park courtyard<span class="tags"><span class="tag t-trust">Composition</span><span class="tag t-want">Motion</span></span></h3>
+        <p>An olive backdrop with solid and outlined cards shifts the rhythm before a run of full-bleed courtyard renders. Copy rests on soft translucent and cream petal-shaped masks that preserve legibility while keeping the scene open.<span class="anim">Motion: zone and playground cards glide smoothly over the renders as you scroll</span></p>
       </figcaption>
     </figure>
 
@@ -482,8 +466,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="media"><video data-src="assets/video/04-architecture.mp4?v=10282339" poster="assets/video/04-architecture.jpg?v=10282339" muted loop playsinline preload="none" width="1440" height="900"></video></div>
       <div class="media"><video data-src="assets/video/06-lobbies.mp4?v=10282339" poster="assets/video/06-lobbies.jpg?v=10282339" muted loop playsinline preload="none" width="1440" height="900"></video></div>
       <figcaption class="cap">
-        <h3>Architecture and lobbies<span class="tags"><span class="tag t-want">Desire</span></span></h3>
-        <p>Callouts on the facade explain what buyers pay for: signature architecture and designer lobbies. The price reads as justified, not inflated.<span class="anim">Motion: the facade opens up inside the star, and lobby spaces appear one by one — like a walk from the entrance to the elevator</span></p>
+        <h3>Architecture and lobbies<span class="tags"><span class="tag t-trust">Composition</span><span class="tag t-want">Motion</span></span></h3>
+        <p>The architecture render pairs with translucent dark callouts and thin leader lines placed in open areas of the frame. The lobby section layers numbered cards with large photography over a blurred interior backdrop in a staggered rhythm.<span class="anim">Motion: the facade opens through the star, while lobby cards appear in sequence like a walk from entrance to elevator</span></p>
       </figcaption>
     </figure>
 
@@ -494,33 +478,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="media"><img src="assets/img/d-19-pre-finish.webp?v=10282339" alt="Pre-finish standard" width="2000" height="1250" loading="lazy"></div>
       </div>
       <figcaption class="cap">
-        <h3>Floor plans and finish standard<span class="tags"><span class="tag t-trust">Trust</span></span></h3>
-        <p>A clear list of what's in the apartment at handover: floor screed, prepared walls, windows, entrance door, meters. No fear of hidden costs — buyers know exactly what they get.<span class="anim">Motion: the star “opens the door” into an apartment and leads into choosing a layout</span></p>
+        <h3>Floor plans and finish standard<span class="tags"><span class="tag t-trust">Composition</span><span class="tag t-buy">Interface</span></span></h3>
+        <p>Four apartment formats sit in a balanced 2×2 grid with floor plans recolored to match the quarter's palette. Below, the finish standard pairs real photography with custom line icons and a calm typographic list.<span class="anim">Motion: the brand star transitions into the layouts section while finish items appear step by step</span></p>
       </figcaption>
     </figure>
 
     <figure class="shot rv">
-      <div class="media"><img src="assets/img/d-18-catalog.webp?v=10282339" alt="Catalog of available apartments" width="2000" height="1250" loading="lazy"></div>
+      <div class="media"><img src="assets/img/d-18-catalog.webp?v=10282339" alt="Catalog of apartments" width="2000" height="1250" loading="lazy"></div>
       <figcaption class="cap">
-        <h3>Live catalog of available units<span class="tags"><span class="tag t-trust">Trust</span><span class="tag t-buy">Action</span></span></h3>
-        <p>Only units that are actually for sale, with current data — 171 apartments at launch. Buyers see an honest picture and pick a specific unit, and the request reaches the manager with that unit already attached.</p>
+        <h3>Apartment catalog<span class="tags"><span class="tag t-buy">Interface</span></span></h3>
+        <p>A three-column modular grid on a warm light canvas makes units effortless to scan: crisp floor plan and mini floorplate on top, area and specs in the middle, and two high-contrast branded action buttons at the bottom.</p>
       </figcaption>
     </figure>
 
     <figure class="shot rv">
-      <div class="media"><img src="assets/img/d-20-how-to-buy.webp?v=10282339" alt="How to buy: payment, installments, mortgage" width="2000" height="1161" loading="lazy"></div>
+      <div class="media"><img src="assets/img/d-20-how-to-buy.webp?v=10282339" alt="How to buy cards" width="2000" height="1161" loading="lazy"></div>
       <figcaption class="cap">
-        <h3>How to buy<span class="tags"><span class="tag t-buy">Action</span></span></h3>
-        <p>The most important section for the decision. 0% installments, mortgage from 6%, monthly payments from RUB 50,000 — buyers see right away that the apartment is within reach. A 2-month price lock removes the “I need to sell my place first” barrier.</p>
+        <h3>How to buy<span class="tags"><span class="tag t-trust">Composition</span><span class="tag t-buy">Interface</span></span></h3>
+        <p>Tall wine-red cards on a cream backdrop deliver the strongest color accent on the page. Every card shares consistent padding, numbered hierarchy, and bottom-aligned cream buttons on one horizontal baseline.</p>
       </figcaption>
     </figure>
 
     <figure class="shot rv">
       <div class="media"><video data-src="assets/video/08-developer.mp4?v=10282339" poster="assets/video/08-developer.jpg?v=10282339" muted loop playsinline preload="none" width="1440" height="900"></video></div>
-      <div class="media"><img src="assets/img/d-22-contacts.webp?v=10282339" alt="Contacts and sales office" width="2000" height="1250" loading="lazy"></div>
+      <div class="media"><img src="assets/img/d-22-contacts.webp?v=10282339" alt="Contacts and office card" width="2000" height="1250" loading="lazy"></div>
       <figcaption class="cap">
-        <h3>Developer and sales office<span class="tags"><span class="tag t-trust">Trust</span><span class="tag t-buy">Action</span></span></h3>
-        <p>Off-plan buyers buy the developer's promise. So we show 5 other projects, the legal entity, tax ID and project declaration — and a real sales office with a “Get directions” button.<span class="anim">Motion: the developer's projects gather around the logo — the company's scale, shown without words</span></p>
+        <h3>Developer and contacts<span class="tags"><span class="tag t-trust">Composition</span><span class="tag t-want">Motion</span></span></h3>
+        <p>Five developer projects are cropped into concave star masks arranged around the central logo. The closing contacts block places a clean three-column card with fine vertical dividers over the brand pattern.<span class="anim">Motion: the developer's project cards gather around the logo on scroll</span></p>
       </figcaption>
     </figure>
 
@@ -532,69 +516,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="phone"><video data-src="assets/video/m02-find-apartment.mp4?v=10282339" poster="assets/video/m02-find-apartment.jpg?v=10282339" muted loop playsinline preload="none" width="780" height="1688"></video></div>
       </div>
       <figcaption class="cap">
-        <h3>Mobile<span class="tags"><span class="tag t-buy">Action</span></span></h3>
-        <p>71% of visitors see the site on a phone, so mobile is the primary version, not a stripped-down one. All the motion, the map and the catalog work just like on desktop.</p>
+        <h3>Mobile version<span class="tags"><span class="tag t-buy">Interface</span><span class="tag t-want">Motion</span></span></h3>
+        <p>Every complex module was rebuilt for phones without losing visual character: scroll-driven star transitions stay intact, map filters tuck into a compact top bar, and apartment cards flow in a crisp single-column feed with comfortable tap targets.</p>
       </figcaption>
     </figure>
 
     <div class="motion-note rv">
-      <h3>The motion isn't decoration</h3>
-      <p>It's scroll-driven, tells the community's story step by step, and holds attention on a long page so visitors reach the floor plans and payment options.</p>
+      <h3>Motion as part of the design system</h3>
+      <p>Every transition grows out of the brand star's geometry and responds directly to scroll, stitching diverse sections into one narrative and giving a long page a natural rhythm.</p>
     </div>
   </div>
 </section>
 
-<!-- 6. Result -->
+<!-- 6. Outcome -->
 <section id="result">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="kicker">Result</div>
-        <h2>85 leads in the first month</h2>
+        <div class="kicker">Outcome</div>
+        <h2>A cohesive visual identity for a residential quarter</h2>
       </div>
-      <p class="lead">The site handles the “too far”, “what's actually available”, “can I afford it” and “will they finish it” objections on its own — so the developer can run ads to cold audiences.</p>
+      <p class="lead">Instead of a generic developer template, the project gained a distinctive design system where brand geometry, custom map and catalog UI, scroll motion, and responsive layouts speak one visual language.</p>
     </div>
     <div class="ba">
-      <div class="rv"><small>Before</small><p>Renders, PDF floor plans and a sales launch for a new community outside the city center.</p></div>
-      <div class="rv"><small>After</small><p>A site that walks buyers from emotion to a specific apartment and gives them a reason to trust at every step.</p></div>
-      <div class="rv"><small>Impact</small><p>The sales team gets requests with a chosen unit and a clear question, not just phone numbers.</p></div>
+      <div class="rv"><small>Starting point</small><p>The community's brand identity, architectural renders, copy, and a prepared page structure from the project team.</p></div>
+      <div class="rv"><small>Design work</small><p>Built a star-motif design system, designed 17 unique blocks, a custom-styled map, a catalog with recolored plans, 8 scroll scenes, and responsive layouts.</p></div>
+      <div class="rv"><small>Project outcome</small><p>A recognizable, clean, and dynamic website where complex UI modules blend seamlessly into the brand across desktop and mobile.</p></div>
     </div>
     <div class="stats">
-      <div class="stat rv"><b>2,586</b><span>sessions</span></div>
-      <div class="stat rv"><b>85</b><span>leads</span></div>
-      <div class="stat rv"><b>3.29%</b><span>visitor-to-lead conversion</span></div>
-      <div class="stat rv"><b>71%</b><span>mobile traffic</span></div>
+      <div class="stat rv"><b>17</b><span>unique blocks</span></div>
+      <div class="stat rv"><b>8</b><span>scroll animations</span></div>
+      <div class="stat rv"><b>15</b><span>map icon categories</span></div>
+      <div class="stat rv"><b>100%</b><span>custom UI &amp; responsive</span></div>
     </div>
-    <div class="chart rv">
-      <div class="chart-head"><strong>Leads per day</strong><span>Peak day: 26 leads at 6.4% conversion</span></div>
-      <div class="bars" id="bars"></div>
-      <div class="days" id="days"></div>
-    </div>
-    <p class="src">Website analytics, Sep 28 – Oct 28, 2026. Sales opened on October 15.</p>
   </div>
 </section>
 
-<!-- 7. Testimonial -->
-<section id="review">
-  <div class="wrap">
-    <div class="kicker">Client testimonial</div>
-    <figure class="review rv">
-      <div class="review-photo"><img src="assets/img/review-andrey.webp?v=10282339" alt="Andrey Dvoryankin" width="800" height="960" loading="lazy"></div>
-      <div>
-        <div class="q-mark" aria-hidden="true">“</div>
-        <blockquote>
-          <p class="q-lead">As the developer's marketer, I didn't need just a beautiful website for Ternika — I needed a tool that brings in buyers.</p>
-          <p>Maksim thought through the structure, presented the community's strengths well, built an easy way to choose an apartment and paid special attention to the mobile version.</p>
-          <p>The result deserves a separate mention: 85 leads in the first month. For us, that shows the site doesn't just look good — it solves real marketing problems.</p>
-          <p>He was always available, made edits quickly and suggested solutions that took our wishes into account. We're completely satisfied and happily recommend working with him.</p>
-        </blockquote>
-        <figcaption class="who"><b>Andrey Dvoryankin</b><span>Marketing, AUTHOR of a New Life — developer of Ternika</span><a class="tg" href="https://t.me/AnDnA" target="_blank" rel="noopener">@AnDnA on Telegram ↗</a></figcaption>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- 8. Call to action -->
+<!-- 7. Call to action -->
 <section id="contact" class="contact">
   <picture class="contact-bg">
     <source media="(max-width:860px)" srcset="assets/img/contact-mobile.webp?v=10282339" width="751" height="2000">
@@ -604,7 +562,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="cta rv">
       <div class="kicker">Let's talk about your project</div>
       <h2>Email me the word <em>“Audit”</em></h2>
-      <p class="lead">And I'll review your project's website for free and show you 3 places where buyers leave without sending a request.</p>
+      <p class="lead">And I'll review your development's website for free and share 3 UI/UX design ideas to improve its visual presentation, layout, and usability.</p>
       <div class="links">
         <a class="btn" href="mailto:maksim.kotsar.22@gmail.com?subject=Audit">maksim.kotsar.22@gmail.com</a>
         <a class="btn ghost" href="https://t.me/maksimkotsar" target="_blank" rel="noopener">Telegram</a>
@@ -624,18 +582,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 (() => {
-  const leads = [['Oct 9',1],['Oct 10',0],['Oct 11',0],['Oct 12',0],['Oct 13',0],['Oct 14',1],['Oct 15',1],['Oct 16',5],['Oct 17',2],['Oct 18',1],['Oct 19',6],['Oct 20',26],['Oct 21',20],['Oct 22',7],['Oct 23',6],['Oct 24',1],['Oct 25',2],['Oct 26',2],['Oct 27',2],['Oct 28',2]];
-
-  const max = Math.max(...leads.map(l => l[1]));
-  const bars = document.getElementById('bars'), days = document.getElementById('days');
-  leads.forEach(([d, v]) => {
-    const col = document.createElement('div');
-    if (!v) col.className = 'zero';
-    col.innerHTML = `${v ? `<b>${v}</b>` : ''}<i style="height:${Math.max(1.5, v / max * 88)}%"></i>`;
-    bars.appendChild(col);
-    const s = document.createElement('span'); s.textContent = d; days.appendChild(s);
-  });
-
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
