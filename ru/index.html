@@ -27,10 +27,11 @@ h2{font-size:clamp(32px,4.6vw,58px)}
 h3{font-size:clamp(21px,2.1vw,26px);line-height:1.2}
 p{margin:0 0 1em}
 .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.kicker::before{content:"";width:9px;height:9px;background:var(--wine);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.kicker::before{content:"";width:9px;height:9px;flex:none;align-self:flex-start;margin-top:.34em;background:var(--wine);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .lead{font-size:clamp(19px,1.8vw,23px);line-height:1.5;color:var(--ink)}
 .muted{color:var(--muted)}
 section{padding:clamp(72px,10vw,140px) 0}
+section[id]{scroll-margin-top:64px}
 section+section{border-top:1px solid var(--line)}
 .sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
 .sec-head p:last-child{margin-bottom:0}
@@ -88,7 +89,9 @@ a.media.teaser{display:block}
 .hb-meta .res{background:var(--wine);color:#F3EDE1}
 .hb-meta .res small,.hb-meta .res span{color:rgba(243,237,225,.75)}
 .hb-meta .res strong{font-size:22px}
-@media (max-width:860px){.hb-top{grid-template-columns:1fr}.hb-right{justify-self:start}.hb-meta{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.hb-top{grid-template-columns:1fr}.hb-right{justify-self:start}.hb-meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){.hb-meta{gap:10px}.hb-meta div{padding:16px 15px 18px;border-radius:16px}.hb-meta strong{font-size:16.5px}.hb-meta .res strong{font-size:18px}.hb-meta span{font-size:13.5px}}
+@media (max-width:360px){.hb-meta div{padding:14px 13px 16px}.hb-meta small{font-size:10.5px;letter-spacing:.1em}.hb-meta strong{font-size:15.5px}.hb-meta .res strong{font-size:16.5px}}
 
 /* task */
 .obj-intro{max-width:760px;font-size:16px;color:var(--muted);margin:0 0 24px}
@@ -106,6 +109,7 @@ a.media.teaser{display:block}
 .journey span{background:var(--paper);border-radius:999px;padding:10px 18px;font-size:15.5px;font-weight:700}
 .journey span:last-child{background:var(--wine);color:#F3EDE1}
 .journey em{font-style:normal;color:var(--olive)}
+@media (max-width:560px){.journey{gap:8px;margin-bottom:32px}.journey span{padding:8px 14px;font-size:14.5px}}
 .wires{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);gap:16px}
 .wire-col{display:flex;flex-direction:column;gap:16px}
 .wire{margin:0;display:flex;flex-direction:column}
@@ -133,6 +137,7 @@ a.media.teaser{display:block}
 /* design */
 .legend{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:10px 16px;margin:0;font-size:15.5px}
 .legend dd{margin:0;line-height:1.45;text-wrap:balance}
+@media (max-width:400px){.legend{gap:10px 12px;font-size:14.5px}}
 .tag{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 12px;white-space:nowrap;line-height:1}
 .t-trust{background:var(--forest);color:#F3EDE1}
 .t-want{background:var(--olive);color:#F3EDE1}
@@ -171,7 +176,8 @@ a.media.teaser{display:block}
 .stat b{display:block;font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.02em}
 .stat span{display:block;margin-top:10px;font-size:15.5px;opacity:.85}
 @media (max-width:860px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:380px){.stat{padding:22px 18px}.stat b{font-size:34px}}
+@media (max-width:560px){.stats{gap:10px}.stat{padding:20px 16px;border-radius:18px}.stat b{font-size:36px}.stat span{font-size:14px;line-height:1.35;margin-top:8px}}
+@media (max-width:360px){.stat{padding:18px 14px}.stat b{font-size:32px}.stat span{font-size:13.5px}}
 
 /* review */
 .review{margin:0;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:stretch;background:var(--paper);border-radius:var(--r);padding:clamp(20px,3vw,40px) clamp(24px,5vw,72px) clamp(20px,3vw,40px) clamp(20px,3vw,40px)}
@@ -210,10 +216,13 @@ section.contact{position:relative;padding:0;border-top:0;overflow:hidden;color:#
 .sign{margin:40px 0 0;font-size:15px;color:rgba(255,255,255,.75)}
 .sign b{display:block;color:#fff;font-size:18px;margin-bottom:2px}
 @media (max-width:860px){
-  section.contact{min-height:calc(100vw * 2000 / 751);align-items:flex-start}
-  .contact-bg img{inset:0;width:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:none;mask-image:none}
-  .contact-grid{padding-top:56px}
+  section.contact{min-height:calc(100vw * 2000 / 751);align-items:flex-start;background:linear-gradient(180deg,rgb(3,89,115),rgb(16,117,140) 35%,rgb(35,134,160) 60%)}
+  .contact-bg img{inset:auto 0 0 0;top:auto;width:100%;height:auto;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
+  .contact-grid{padding-top:48px;padding-bottom:calc(100vw * 1.18)}
+  .links{margin-top:26px}
+  .sign{margin-top:28px}
 }
+@media (max-width:360px){.contact .btn{padding:12px 16px;font-size:14px;max-width:100%}}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
@@ -298,8 +307,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="hb-meta">
       <div><small>Проект</small><strong>Терника</strong><span>АВТОР новой жизни, Пенза</span></div>
       <div><small>Моя роль</small><strong>UI/UX-дизайнер</strong><span>визуальная система, макеты, анимации, адаптив</span></div>
-      <div><small>Исходные данные</small><strong>Брендбук и структура</strong><span>готовые тексты, рендеры и айдентика от команды</span></div>
-      <div class="res"><small>Результат</small><strong>Дизайн-система</strong><span>17 блоков, 8 скролл-сцен и адаптив от 320 px</span></div>
+      <div><small>Исходные данные</small><strong>Брендбук и&nbsp;структура</strong><span>готовые тексты, рендеры и айдентика от команды</span></div>
+      <div class="res"><small>Результат</small><strong>Дизайн-система</strong><span>17 блоков, 8 скролл-сцен и адаптив от 320&nbsp;px</span></div>
     </div>
   </div>
 </div>
@@ -551,7 +560,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="rv"><small>Итог для проекта</small><p>Узнаваемый, чистый и динамичный сайт, в котором сложные интерфейсные блоки гармонично вписаны в характер бренда на ПК и смартфоне.</p></div>
     </div>
     <div class="stats">
-      <div class="stat rv"><b>17</b><span>индивидуальных блоков</span></div>
+      <div class="stat rv"><b>17</b><span>уникальных блоков</span></div>
       <div class="stat rv"><b>8</b><span>скролл-анимаций</span></div>
       <div class="stat rv"><b>15</b><span>категорий иконок на карте</span></div>
       <div class="stat rv"><b>100%</b><span>кастомный UI и адаптив</span></div>
